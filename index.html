@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Janice Lipsky, PhD - Author</title>
+  <title>WOOT! — A Novel by Janice Lipsky, PhD</title>
   <meta name="description" content="WOOT! by Janice Lipsky — A boy, a pigeon, and the race of their lives. An adventure novel for ages 8–12 about friendship, courage, and the surprising world of homing pigeon racing. Available on Amazon in paperback, hardcover, and Kindle.">
   <meta property="og:title" content="WOOT! — A Novel by Janice Lipsky, PhD">
   <meta property="og:description" content="A boy, a pigeon, and the race of their lives. An adventure novel for ages 8–12 about friendship, courage, and the surprising world of homing pigeon racing.">
@@ -17,14 +17,24 @@
   <meta name="twitter:title" content="WOOT! — A Novel by Janice Lipsky, PhD">
   <meta name="twitter:description" content="A boy, a pigeon, and the race of their lives. An adventure novel for ages 8–12 about friendship, courage, and the surprising world of homing pigeon racing.">
   <meta name="twitter:image" content="https://images.squarespace-cdn.com/content/v1/5f1874221fc3f73eecb91c07/1595447750062-1EVD0RQK0OKKDUN5GTQT/Coverlowres.jpg">
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="theme-color" content="#0b0a0d">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTIiIGZpbGw9IiMxYTFhMWEiLz48cGF0aCBkPSJNNCAxNWMyLjMtMi45IDQuNi00LjEgOC00LjFzNS43IDEuMiA4IDQuMWMtMi43LS43LTUuMS0uNC04IDItMi45LTIuNC01LjMtMi43LTgtMnoiIGZpbGw9IiNjOWE4NGMiLz48L3N2Zz4=">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Special Elite = typewriter face that echoes the lettering on the book cover -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <script src="main.js" defer></script>
 </head>
 <body>
+
+  <!-- Opening-credits letterbox: two black bars that slide away on load -->
+  <div class="letterbox" aria-hidden="true"><span></span><span></span></div>
+  <!-- Reading-progress bar + film grain + vignette overlays -->
+  <div class="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
   <!-- Header / Nav -->
   <header class="site-header">
@@ -35,47 +45,72 @@
       </a>
       <nav class="site-nav">
         <a href="#look-inside">Look Inside</a>
-        <a href="#our-story">Our Story</a>
         <a href="#pigeon-facts">Pigeon Facts</a>
+        <a href="#our-story">Our Story</a>
+        <a href="#reviews">Reviews</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero: Book Cover + Tagline -->
-  <section class="hero">
+  <main>
+
+  <!-- Hero: Opening scene -->
+  <section class="hero" id="top">
+    <div class="sky" aria-hidden="true">
+      <div class="moon"></div>
+      <div class="dunes"></div>
+    </div>
+    <!-- Flock of silhouettes is drawn here by main.js -->
+    <canvas class="flock" aria-hidden="true"></canvas>
+
     <div class="hero-inner">
-      <div class="hero-image">
-        <!-- width/height set to a standard 2:3 paperback ratio as a CLS placeholder; swap for the asset's real dimensions once it's self-hosted -->
+      <div class="hero-image" data-tilt>
         <img
-          src="https://images.squarespace-cdn.com/content/v1/5f1874221fc3f73eecb91c07/1595447750062-1EVD0RQK0OKKDUN5GTQT/Coverlowres.jpg"
+          src="images/Coverlowres.jpg"
           alt="WOOT! book cover by Janice Lipsky"
-          width="400" height="600"
+          width="558" height="768"
         >
+        <span class="glare" aria-hidden="true"></span>
       </div>
       <div class="hero-text">
-        <h1>WOOT!</h1>
-        <p class="tagline">An enchanting novel for<br>animal-loving children ages&nbsp;8 and above<br><em>(adults, too!)</em></p>
+        <p class="kicker">A novel by Janice Lipsky, PhD</p>
+        <h1 aria-label="WOOT!"><span class="title-letters" aria-hidden="true"><i>W</i><i>O</i><i>O</i><i>T</i><i>!</i></span></h1>
+        <p class="logline">A boy. A pigeon.<br><em>The race of their lives.</em></p>
+        <p class="tagline">An enchanting novel for animal-loving children ages&nbsp;8 and above <em>(adults, too!)</em></p>
         <div class="badges">
           <span class="badge">Ages 8–12</span>
           <span class="badge">Grades 3–7</span>
           <span class="badge">All 5-Star Reviews ★</span>
         </div>
-        <p class="availability">Available in <a href="https://www.amazon.com/Woot-Janice-Lipsky/dp/0692141383/" target="_blank" rel="noopener">paperback, hardcover, and Kindle</a>.</p>
         <div class="cta-block">
           <a href="https://www.amazon.com/Woot-Janice-Lipsky/dp/0692141383/" class="btn-amazon" target="_blank" rel="noopener">Buy on Amazon.com</a>
-          <p class="price">Paperback only $8.99</p>
+          <p class="price">Paperback only $8.99 &middot; also in <a href="https://www.amazon.com/Woot-Janice-Lipsky/dp/0692141383/" target="_blank" rel="noopener">hardcover and Kindle</a></p>
           <p class="gift-prompt">🎁 The perfect gift for the animal lover in your life.</p>
         </div>
       </div>
     </div>
+
+    <a href="#look-inside" class="scroll-cue" aria-label="Scroll to the next section"><span></span></a>
+  </section>
+
+  <!-- Press strip -->
+  <section class="press" aria-label="Featured in">
+    <p class="press-label">As featured in</p>
+    <ul class="press-list">
+      <li>Arizona Highways</li>
+      <li><a href="https://www.phoenixmag.com/2019/03/31/read-it-woot-there-it-is/" target="_blank" rel="noopener">Phoenix Magazine</a></li>
+      <li>Green Teacher</li>
+      <li>Kids First</li>
+      <li><a href="https://www.kjzz.org/2022-06-05/content-1785324-word-s7e8-birds-murder-and-swingers-cap-our-season" target="_blank" rel="noopener">KJZZ</a></li>
+    </ul>
   </section>
 
   <!-- Look Inside -->
   <section class="look-inside" id="look-inside">
-    <div class="section-inner">
-      <p class="section-eyebrow">Read the Opening</p>
-      <h2>Look Inside</h2>
-      <div class="excerpt-card">
+    <div class="section-inner narrow">
+      <p class="section-eyebrow reveal">Chapter One</p>
+      <h2 class="reveal">Look Inside</h2>
+      <div class="excerpt-card reveal">
         <div class="excerpt-text">
           <!-- AUTHOR: paste the opening passage or first chapter excerpt here -->
           <p><em>Excerpt coming soon. Check back shortly!</em></p>
@@ -90,36 +125,53 @@
   <!-- Pigeon Facts -->
   <section class="pigeon-facts" id="pigeon-facts">
     <div class="section-inner">
-      <p class="section-eyebrow">Did You Know?</p>
-      <h2>The Incredible Homing Pigeon</h2>
-      <p class="facts-intro">The world of pigeon racing is stranger and more amazing than you'd ever guess. Here are a few things Woot could tell you&hellip;</p>
+      <p class="section-eyebrow reveal">Did You Know?</p>
+      <h2 class="reveal">The Incredible Homing Pigeon</h2>
+      <p class="facts-intro reveal">The world of pigeon racing is stranger and more amazing than you'd ever guess. Here are a few things Woot could tell you&hellip;</p>
+
+      <!-- Three big "headline" stats that count up when they scroll into view -->
+      <div class="stat-row">
+        <div class="stat reveal">
+          <span class="stat-num"><b data-count="1300">1,300</b><small>mi</small></span>
+          <span class="stat-label">Distance a homing pigeon can fly home from</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat-num"><b data-count="90">90</b><small>mph</small></span>
+          <span class="stat-label">Top racing speed</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat-num"><b data-count="340">340</b><small>&deg;</small></span>
+          <span class="stat-label">Field of vision</span>
+        </div>
+      </div>
+
       <div class="facts-grid">
-        <div class="fact-card">
+        <div class="fact-card reveal">
           <span class="fact-icon">🧭</span>
           <h3>Built-in GPS</h3>
           <p>Homing pigeons can find their way home from over 1,300 miles away — using Earth's magnetic field, the sun, and even familiar landmarks.</p>
         </div>
-        <div class="fact-card">
+        <div class="fact-card reveal">
           <span class="fact-icon">💨</span>
           <h3>Lightning Fast</h3>
           <p>Racing pigeons can reach speeds of up to 90&nbsp;mph. The average race pace is 50–60&nbsp;mph — sustained over hundreds of miles.</p>
         </div>
-        <div class="fact-card">
+        <div class="fact-card reveal">
           <span class="fact-icon">🪖</span>
           <h3>War Heroes</h3>
           <p>Pigeons carried messages in both World Wars. One famous bird, Cher Ami, delivered a critical message that saved nearly 200 trapped soldiers in WWI.</p>
         </div>
-        <div class="fact-card">
+        <div class="fact-card reveal">
           <span class="fact-icon">🪞</span>
           <h3>Self-Aware</h3>
           <p>Pigeons can recognize themselves in a mirror — a cognitive ability shared by only a handful of animals, including great apes, dolphins, and elephants.</p>
         </div>
-        <div class="fact-card">
+        <div class="fact-card reveal">
           <span class="fact-icon">❤️</span>
           <h3>Loyal for Life</h3>
           <p>Pigeons mate for life. Both parents share the work of building the nest, incubating eggs, and feeding their young.</p>
         </div>
-        <div class="fact-card">
+        <div class="fact-card reveal">
           <span class="fact-icon">👁️</span>
           <h3>Nearly 360° Vision</h3>
           <p>A pigeon's eyes are placed on the sides of its head, giving it a visual field of almost 340 degrees — perfect for spotting predators mid-flight.</p>
@@ -131,70 +183,79 @@
   <!-- Our Story -->
   <section class="our-story" id="our-story">
     <div class="section-inner">
-      <h2>Our Story</h2>
-      <p class="synopsis">Twelve-year-old Daniel Wilson shares an unusual hobby with his father, Jed. They breed and race homing pigeons! But father and son don't see eye to eye on the purpose of the birds. Jed views the birds as competitors — he needs to win his bet on which bird will come in first in every race. But Daniel has a special gift. He understands the birds and comes to discover he can even talk to them! In fact, his star racing pigeon — Woot — becomes his secret best friend. As Daniel and Jed prepare Woot for the Southwest Regional Pigeon Race, everything is on the line. Will Woot win and prove to be the champion Daniel knows he is? Or will he lose the race and be cast off, like so many other pigeons who don't become racing stars? The stakes are high for both boy and bird as this desert adventure unfolds.</p>
-      <div class="story-images">
-        <!-- width/height set to a 4:3 placeholder ratio for CLS; swap for the real dimensions once self-hosted -->
-        <figure>
-          <img
-            src="https://images.squarespace-cdn.com/content/v1/5f1874221fc3f73eecb91c07/1595455058071-8K4XO6A6DA9Z3MI7ULN4/wootreleasefinal.jpg"
-            alt="Illustration of people releasing pigeons from a truck in the desert"
-            width="800" height="600"
-          >
-        </figure>
-        <figure>
-          <img
-            src="https://images.squarespace-cdn.com/content/v1/5f1874221fc3f73eecb91c07/1595456274143-Y432RDCSJYMQTFOWLUWX/wootnotefinal.jpg"
-            alt="Illustration of a pigeon carrying a note, flying over a rocky landscape"
-            width="800" height="600"
-          >
-        </figure>
+      <p class="section-eyebrow reveal">The Story</p>
+      <h2 class="reveal">Our Story</h2>
+
+      <div class="story-layout">
+        <div class="story-copy">
+          <p class="synopsis reveal">Twelve-year-old Daniel Wilson shares an unusual hobby with his father, Jed. They breed and race homing pigeons! But father and son don't see eye to eye on the purpose of the birds. Jed views the birds as competitors — he needs to win his bet on which bird will come in first in every race. But Daniel has a special gift. He understands the birds and comes to discover he can even talk to them! In fact, his star racing pigeon — Woot — becomes his secret best friend.</p>
+          <p class="synopsis reveal">As Daniel and Jed prepare Woot for the Southwest Regional Pigeon Race, everything is on the line. Will Woot win and prove to be the champion Daniel knows he is? Or will he lose the race and be cast off, like so many other pigeons who don't become racing stars?</p>
+          <p class="synopsis stakes reveal">The stakes are high for both boy and bird as this desert adventure unfolds.</p>
+        </div>
+
+        <!-- Illustrations framed like film stills; images drift slowly (parallax + Ken Burns) -->
+        <div class="story-images">
+          <figure class="still reveal" data-parallax="0.06">
+            <div class="still-frame">
+              <img src="images/release-web.jpg" loading="lazy"
+                   alt="Pencil illustration of people releasing a flock of pigeons from a truck in the Arizona desert"
+                   width="1400" height="2064">
+            </div>
+            <figcaption>Scene I &middot; The Release</figcaption>
+          </figure>
+          <figure class="still reveal" data-parallax="-0.04">
+            <div class="still-frame">
+              <img src="images/note-web.jpg" loading="lazy"
+                   alt="Pencil illustration of a pigeon in flight carrying a rolled note over a rocky desert landscape"
+                   width="1393" height="2100">
+            </div>
+            <figcaption>Scene II &middot; The Message</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Reviews -->
-  <section class="reviews">
+  <section class="reviews" id="reviews">
     <div class="section-inner">
-      <h2>Rave Reviews</h2>
-      <p class="press-label">Featured in</p>
-      <ul class="review-list">
-        <li>Arizona Highways</li>
-        <li><a href="https://www.phoenixmag.com/2019/03/31/read-it-woot-there-it-is/" target="_blank" rel="noopener">Phoenix Magazine</a></li>
-        <li>Green Teacher</li>
-        <li>Kids First</li>
-        <li><a href="https://www.kjzz.org/2022-06-05/content-1785324-word-s7e8-birds-murder-and-swingers-cap-our-season" target="_blank" rel="noopener">KJZZ</a></li>
-      </ul>
+      <p class="section-eyebrow reveal">Critics &amp; Readers</p>
+      <h2 class="reveal">Rave Reviews</h2>
 
-      <h3 class="reader-reviews-heading">What Readers Are Saying</h3>
+      <blockquote class="pull-quote reveal">
+        <p>"I would love to see this book transformed into a Pixar movie!"</p>
+        <footer><cite>Rita Navatka</cite> <span class="stars" aria-label="5 stars">★★★★★</span></footer>
+      </blockquote>
+
+      <h3 class="reader-reviews-heading reveal">What Readers Are Saying</h3>
       <div class="reader-reviews">
 
-        <blockquote class="reader-review">
+        <blockquote class="reader-review reveal">
           <p>"This is a touching and exciting story about a boy and his special relationship with a pigeon named Woot. Not only is the story fun to read, but it highlights the importance of friendship &amp; compassion and gives us a better understanding of the sport of pigeon racing. I highly recommend this book for children and adults alike!"</p>
           <footer><cite>Julie Erickson</cite> <span class="stars">★★★★★</span></footer>
         </blockquote>
 
-        <blockquote class="reader-review">
+        <blockquote class="reader-review reveal">
           <p>"This is a really exciting story about a young boy coming of age — his challenges with his father and his deep love and kinship with animals, in particular a racing pigeon named Woot. Lipsky perfectly captures the dialog among all the characters, human and animal. And she weaves all sorts of fun facts about pigeons throughout the story, so the reader comes away having learned a lot about avian behavior."</p>
           <footer><cite>Mariann Caprino</cite> <span class="stars">★★★★★</span></footer>
         </blockquote>
 
-        <blockquote class="reader-review">
+        <blockquote class="reader-review reveal">
           <p>"A wonderful story, written by an author who has a real understanding of nature, of the connection between people and animals. There is an element of fantasy as Woot and Daniel communicate with each other."</p>
           <footer><cite>Myra Hall</cite> <span class="stars">★★★★★</span></footer>
         </blockquote>
 
-        <blockquote class="reader-review">
+        <blockquote class="reader-review reveal">
           <p>"Woot! is a wonderful book that brings the reader into the characters' world (both human &amp; avian). This beautiful story carries it forward into the new (&amp; yet ancient) ways in which modern humans are beginning to better understand our place not above but alongside nonhuman animals. This story is both simple &amp; complex, a pleasure to read &amp; a wonderful tonic for anyone with a heart, tender or otherwise."</p>
           <footer><cite>Elizabeth</cite> <span class="stars">★★★★★</span></footer>
         </blockquote>
 
-        <blockquote class="reader-review">
+        <blockquote class="reader-review reveal">
           <p>"Woot! is an endearing tale of adventure and friendship. Ms. Lipsky has crafted a lively story revolving around her 12-year-old protagonist, Daniel, and his colorful relationships with humans and pigeons. I would love to see this book transformed into a Pixar movie! Ms. Lipsky has scored a ten for YA readers and beyond."</p>
           <footer><cite>Rita Navatka</cite> <span class="stars">★★★★★</span></footer>
         </blockquote>
 
-        <blockquote class="reader-review">
+        <blockquote class="reader-review reveal">
           <p>"Beautifully told story, from a gifted writer."</p>
           <footer><cite>Carolyn Wheeler</cite> <span class="stars">★★★★★</span></footer>
         </blockquote>
@@ -206,6 +267,18 @@
       </div>
     </div>
   </section>
+
+  <!-- Closing scene: call to action -->
+  <section class="finale">
+    <div class="section-inner narrow center">
+      <p class="section-eyebrow reveal">Coming to a bookshelf near you</p>
+      <h2 class="finale-title reveal">Will Woot win?</h2>
+      <p class="finale-sub reveal">Find out in the book that readers call a &ldquo;wonderful tonic for anyone with a heart.&rdquo;</p>
+      <a href="https://www.amazon.com/Woot-Janice-Lipsky/dp/0692141383/" class="btn-amazon reveal" target="_blank" rel="noopener">Get your copy</a>
+    </div>
+  </section>
+
+  </main>
 
   <!-- Social Links -->
   <section class="social">
