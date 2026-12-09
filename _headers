@@ -1,0 +1,16 @@
+# Cloudflare static-assets headers (https://developers.cloudflare.com/workers/static-assets/headers/)
+
+# Fonts never change: cache for a year
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images change rarely: cache for 30 days
+/images/*
+  Cache-Control: public, max-age=2592000
+
+# Basic security hardening for every page
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

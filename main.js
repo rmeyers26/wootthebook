@@ -73,34 +73,53 @@
   var stills = document.querySelectorAll('.still-frame img');
   var ticking = false;
 
+  // Performance note: reading a layout value (getBoundingClientRect, scrollHeight)
+  // right after writing a style forces the browser to recalculate layout
+  // immediately ("layout thrashing"). So each frame we do ALL reads first,
+  // collect the results, then do ALL writes.
+  var wide = window.innerWidth > 900;
+  var docH = 0;                       // cached; re-measured on resize/load only
+  function measure() {
+    docH = document.documentElement.scrollHeight - window.innerHeight;
+    wide = window.innerWidth > 900;
+  }
+
   function onScroll() {
     var y = window.scrollY;
     var vh = window.innerHeight;
-    var docH = document.documentElement.scrollHeight - vh;
 
+    // ---- READ phase ----
+    var parallaxOffsets = [];
+    var kenBurns = [];
+    if (!reduceMotion) {
+      if (wide) {
+        parallaxEls.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          parallaxOffsets.push((rect.top + rect.height / 2 - vh / 2) * parseFloat(el.dataset.parallax));
+        });
+      }
+      stills.forEach(function (img) {
+        var rect = img.parentElement.getBoundingClientRect();
+        var p = 1 - (rect.top + rect.height) / (vh + rect.height); // 0 → 1 while visible
+        kenBurns.push(Math.max(0, Math.min(1, p)));
+      });
+    }
+
+    // ---- WRITE phase ----
     header.classList.toggle('scrolled', y > 40);
-    progress.style.transform = 'scaleX(' + (docH > 0 ? y / docH : 0) + ')';
-
+    progress.style.transform = 'scaleX(' + (docH > 0 ? Math.min(y / docH, 1) : 0) + ')';
     if (reduceMotion) return;
 
     // Moon drifts up slower than the page = feels far away.
     if (moon && y < vh * 1.2) moon.style.translate = '0 ' + (y * 0.25) + 'px';
 
-    // Illustrations float at slightly different speeds (parallax).
-    // Only on wide screens, where the two columns sit side by side.
-    var wide = window.innerWidth > 900;
-    parallaxEls.forEach(function (el) {
-      if (!wide) { el.style.transform = ''; return; }
-      var rect = el.getBoundingClientRect();
-      var offset = (rect.top + rect.height / 2 - vh / 2) * parseFloat(el.dataset.parallax);
-      el.style.setProperty('translate', '0 ' + offset.toFixed(1) + 'px');
+    // Illustrations float at slightly different speeds (parallax), wide screens only.
+    parallaxEls.forEach(function (el, i) {
+      el.style.setProperty('translate', wide ? '0 ' + parallaxOffsets[i].toFixed(1) + 'px' : 'none');
     });
-
     // Ken Burns: each still zooms in a bit as it crosses the screen.
-    stills.forEach(function (img) {
-      var rect = img.parentElement.getBoundingClientRect();
-      var p = 1 - (rect.top + rect.height) / (vh + rect.height); // 0 → 1 while visible
-      img.style.setProperty('--kb', Math.max(0, Math.min(1, p)).toFixed(3));
+    stills.forEach(function (img, i) {
+      img.style.setProperty('--kb', kenBurns[i].toFixed(3));
     });
   }
 
@@ -110,7 +129,11 @@
       requestAnimationFrame(function () { onScroll(); ticking = false; });
     }
   }, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', function () { measure(); onScroll(); });
+  // Measure once the page (fonts, images) has finished laying out, so the
+  // first measurement isn't taken mid-load and thrown away.
+  window.addEventListener('load', function () { measure(); onScroll(); });
+  measure();
   onScroll();
 
   // ---------- 5. 3D tilt on the book cover ----------
@@ -143,7 +166,7 @@
   var running = false;
 
   function sizeCanvas() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     canvas.width = width * dpr;
@@ -167,7 +190,7 @@
 
   function initBirds() {
     // Fewer birds on small screens so phones stay smooth.
-    var count = width < 700 ? 14 : 28;
+    var count = width < 700 ? 10 : 28;
     birds = [];
     for (var i = 0; i < count; i++) birds.push(makeBird(true));
   }
