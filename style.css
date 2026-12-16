@@ -867,6 +867,37 @@ cite {
 }
 .amazon-cta a:hover { color: #fff; border-color: #fff; }
 
+/* ---------- FAQ ---------- */
+.faq {
+  padding: 120px 2rem;
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 48px;
+}
+.faq-item {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.faq-item:nth-child(even) { --d: 0.12s; }
+.faq-item h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+.faq-item p {
+  color: var(--paper-dim);
+  line-height: 1.7;
+}
+.faq-item a { color: var(--paper); text-underline-offset: 3px; }
+.faq-item a:hover { color: var(--gold); }
+
 /* ---------- Finale ---------- */
 .finale {
   padding: 160px 2rem;
@@ -969,7 +1000,8 @@ cite {
   .stat-row { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 0; }
   .facts-grid, .reader-reviews { grid-template-columns: 1fr; }
 
-  .look-inside, .pigeon-facts, .our-story, .reviews { padding: 90px 1.25rem; }
+  .look-inside, .pigeon-facts, .our-story, .reviews, .faq { padding: 90px 1.25rem; }
+  .faq-grid { grid-template-columns: 1fr; }
   .finale { padding: 110px 1.25rem; }
   .excerpt-card { padding: 1.75rem; }
   .press-list { gap: 0.5rem 1.75rem; }
