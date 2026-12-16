@@ -14,12 +14,14 @@
   root.classList.add('js');
 
   // ---------- 1. Opening: slide the letterbox bars away ----------
-  window.addEventListener('load', function () {
-    // Wait one frame so the browser paints the closed bars first.
+  // This script is loaded with `defer`, so it runs as soon as the HTML is
+  // parsed. We start the bars moving right away instead of waiting for the
+  // 'load' event (which waits for every image and font and could keep the
+  // screen dark for seconds on a slow phone). Two frames: one to paint the
+  // bars, one to start the slide.
+  requestAnimationFrame(function () {
     requestAnimationFrame(function () { document.body.classList.add('loaded'); });
   });
-  // Safety net: never leave the bars up if 'load' is slow (e.g. a slow font).
-  setTimeout(function () { document.body.classList.add('loaded'); }, 2500);
 
   // ---------- 2. Scroll reveal ----------
   var revealEls = document.querySelectorAll('.reveal');
@@ -31,7 +33,8 @@
           revealObserver.unobserve(entry.target); // animate once only
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    // Low threshold so text is fully visible by the time a fast scroller reaches it.
+    }, { threshold: 0.05, rootMargin: '0px 0px -4% 0px' });
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
@@ -39,10 +42,12 @@
 
   // ---------- 3. Count-up numbers ----------
   // Each <b data-count="1300"> counts from 0 to its value when visible.
+  // The digits are aria-hidden; a .sr-only sibling in the HTML always holds the
+  // real value, so screen readers never hear "0" or a half-counted number.
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
     var target = parseInt(el.getAttribute('data-count'), 10);
-    var duration = 1800;
+    var duration = 1200;
     var start = null;
     function step(ts) {
       if (start === null) start = ts;
@@ -79,8 +84,11 @@
   // collect the results, then do ALL writes.
   var wide = window.innerWidth > 900;
   var docH = 0;                       // cached; re-measured on resize/load only
+  var heroEl = document.querySelector('.hero');
+  var heroH = 0;
   function measure() {
     docH = document.documentElement.scrollHeight - window.innerHeight;
+    heroH = heroEl ? heroEl.offsetHeight : window.innerHeight;
     wide = window.innerWidth > 900;
   }
 
@@ -107,6 +115,9 @@
 
     // ---- WRITE phase ----
     header.classList.toggle('scrolled', y > 40);
+    // Once the hero's own Buy button has scrolled away, show the header
+    // button (desktop) or bottom bar (phones). heroH is measured in measure().
+    document.body.classList.toggle('past-hero', y > heroH * 0.75);
     progress.style.transform = 'scaleX(' + (docH > 0 ? Math.min(y / docH, 1) : 0) + ')';
     if (reduceMotion) return;
 
