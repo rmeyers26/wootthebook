@@ -1,0 +1,23 @@
+# Files Wrangler should NOT upload as public website assets.
+# Same syntax as .gitignore. (Docs: developers.cloudflare.com/workers/static-assets/binding)
+# Note: _headers is NOT listed. Cloudflare reads it to set response headers.
+
+# Repo and tooling files
+**/.git
+**/.DS_Store
+.gitignore
+.assetsignore
+wrangler.jsonc
+.wrangler
+
+# Full-size originals and unused photos (the site serves the resized .webp versions)
+images/wootnotefinal.jpg
+images/wootreleasefinal.jpg
+images/note-web.jpg
+images/release-web.jpg
+images/bookevent.jpg
+images/bookevent1.jpg
+images/628922451_18386475157153374_731214597589586628_n.jpg
+images/Oaxaca.jpg
+images/phoenixmagazine.jpg
+images/thanks.jpg

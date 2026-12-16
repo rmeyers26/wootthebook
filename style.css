@@ -81,7 +81,10 @@ img { max-width: 100%; }
 
 /* ---------- Page-wide overlays ---------- */
 
-/* Opening credits: two black bars that part to reveal the page */
+/* Opening credits: two thin black letterbox bars that slide off the edges.
+   They frame the page instead of covering it, so the hero is visible on the
+   very first paint (earlier they were 50% tall each and blacked out the whole
+   screen until every image and font had loaded). */
 .letterbox {
   position: fixed;
   inset: 0;
@@ -91,9 +94,9 @@ img { max-width: 100%; }
 .letterbox span {
   position: absolute;
   left: 0; right: 0;
-  height: 50%;
+  height: 11vh;
   background: #000;
-  transition: transform 1.6s var(--ease) 0.25s;
+  transition: transform 1s var(--ease) 0.1s;
 }
 .letterbox span:first-child { top: 0; }
 .letterbox span:last-child  { bottom: 0; }
@@ -237,7 +240,7 @@ body::after {
     0 0 260px 90px rgba(232, 150, 60, 0.28);
   opacity: 0.92;
   will-change: transform;
-  animation: moon-rise 3.2s var(--ease) both 0.3s;
+  animation: moon-rise 2s var(--ease) both 0.1s;
 }
 @keyframes moon-rise {
   from { transform: translateY(40px) scale(0.92); opacity: 0; }
@@ -276,7 +279,7 @@ body::after {
   position: relative;
   perspective: 900px;
   transform-style: preserve-3d;
-  animation: cover-in 1.8s var(--ease) both 0.9s;
+  animation: cover-in 1.2s var(--ease) both 0.2s;
 }
 @keyframes cover-in {
   from { opacity: 0; transform: translateY(60px) rotate(-3deg); }
@@ -316,7 +319,7 @@ body::after {
   letter-spacing: 0.3em;
   color: var(--gold);
   margin-bottom: 0.5rem;
-  animation: fade-up 1.2s var(--ease) both 1.4s;
+  animation: fade-up 0.9s var(--ease) both 0.3s;
 }
 
 /* Title: five typewriter letters that slam in one by one */
@@ -327,7 +330,7 @@ body::after {
   line-height: 0.95;
   letter-spacing: 0.02em;
   color: var(--paper);
-  text-shadow: 0 6px 40px rgba(0,0,0,0.55), 0 0 60px rgba(232, 191, 85, 0.25);
+  text-shadow: 0 6px 40px rgba(0,0,0,0.55);
   margin-bottom: 1.25rem;
 }
 .title-letters i {
@@ -336,11 +339,11 @@ body::after {
   opacity: 0;
   animation: letter-in 0.9s var(--ease) forwards;
 }
-.title-letters i:nth-child(1) { animation-delay: 1.6s; }
-.title-letters i:nth-child(2) { animation-delay: 1.75s; }
-.title-letters i:nth-child(3) { animation-delay: 1.9s; }
-.title-letters i:nth-child(4) { animation-delay: 2.05s; }
-.title-letters i:nth-child(5) { animation-delay: 2.3s; color: var(--gold); }
+.title-letters i:nth-child(1) { animation-delay: 0.35s; }
+.title-letters i:nth-child(2) { animation-delay: 0.45s; }
+.title-letters i:nth-child(3) { animation-delay: 0.55s; }
+.title-letters i:nth-child(4) { animation-delay: 0.65s; }
+.title-letters i:nth-child(5) { animation-delay: 0.8s; color: var(--gold); }
 @keyframes letter-in {
   from { opacity: 0; transform: scale(1.5) translateY(-10px); filter: blur(10px); }
   to   { opacity: 1; transform: none; filter: blur(0); }
@@ -357,7 +360,7 @@ body::after {
   line-height: 1.3;
   color: var(--paper);
   margin-bottom: 1rem;
-  animation: fade-up 1.2s var(--ease) both 2.5s;
+  animation: fade-up 0.9s var(--ease) both 0.9s;
 }
 .logline em { color: var(--gold); }
 
@@ -365,7 +368,7 @@ body::after {
   font-size: 1.05rem;
   color: var(--paper-dim);
   max-width: 34rem;
-  animation: fade-up 1.2s var(--ease) both 2.7s;
+  animation: fade-up 0.9s var(--ease) both 1s;
 }
 
 .badges {
@@ -373,7 +376,7 @@ body::after {
   flex-wrap: wrap;
   gap: 8px;
   margin: 1.25rem 0 1.75rem;
-  animation: fade-up 1.2s var(--ease) both 2.85s;
+  animation: fade-up 0.9s var(--ease) both 1.1s;
 }
 .badge {
   font-size: 0.72rem;
@@ -391,7 +394,7 @@ body::after {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  animation: fade-up 1.2s var(--ease) both 3s;
+  animation: fade-up 0.9s var(--ease) both 1.2s;
 }
 
 .btn-amazon {
@@ -408,7 +411,7 @@ body::after {
   border-radius: 2px;
   text-decoration: none;
   width: fit-content;
-  box-shadow: 0 10px 30px rgba(232, 191, 85, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   transition: transform 0.3s var(--ease), box-shadow 0.3s;
 }
 /* light sweep across the button on hover */
@@ -422,7 +425,7 @@ body::after {
 }
 .btn-amazon:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 40px rgba(232, 191, 85, 0.4);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 .btn-amazon:hover::before {
   left: 130%;
@@ -446,7 +449,7 @@ body::after {
   transform: translateX(-50%);
   border: 1.5px solid rgba(244,239,230,0.5);
   border-radius: 14px;
-  animation: fade-up 1s var(--ease) both 3.4s;
+  animation: fade-up 1s var(--ease) both 1.6s;
 }
 .scroll-cue span {
   position: absolute;
@@ -455,7 +458,7 @@ body::after {
   margin-left: -1.5px;
   border-radius: 2px;
   background: var(--gold);
-  animation: cue 1.8s ease-in-out infinite 3.6s;
+  animation: cue 1.8s ease-in-out infinite 1.8s;
 }
 @keyframes cue {
   0%   { transform: translateY(0); opacity: 1; }
@@ -530,8 +533,8 @@ h2 {
    (so the page still shows fully if scripts fail). */
 .js .reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
   transition-delay: var(--d, 0s);
 }
 .js .reveal.in {
@@ -620,7 +623,6 @@ h2 {
   font-size: clamp(3rem, 8vw, 5.5rem);
   line-height: 1;
   color: var(--gold);
-  text-shadow: 0 0 40px rgba(232,191,85,0.3);
 }
 .stat-num b { font-weight: 400; }
 .stat-num small {
@@ -840,11 +842,12 @@ cite {
   transform: translateY(-4px);
   box-shadow: 0 20px 50px rgba(0,0,0,0.45);
 }
+/* Long reviews are set roman: whole italic paragraphs are tiring to read.
+   Italic stays reserved for the single featured pull quote above. */
 .reader-review p {
   font-family: var(--serif);
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: 1.05rem;
+  line-height: 1.7;
   color: var(--paper-dim);
   margin-bottom: 1.25rem;
 }
@@ -913,7 +916,7 @@ cite {
   font-family: var(--type);
   font-size: clamp(3rem, 10vw, 7rem);
   margin-bottom: 1.25rem;
-  text-shadow: 0 0 60px rgba(232,191,85,0.3);
+  text-shadow: 0 6px 30px rgba(0,0,0,0.5);
 }
 .finale-sub {
   font-family: var(--serif);
@@ -977,8 +980,92 @@ cite {
 .site-footer a { text-decoration: underline; text-underline-offset: 3px; }
 .site-footer a:hover { color: var(--gold); }
 
+/* ---------- Screen-reader-only text ----------
+   Visually hidden but still read aloud (used for the real stat values). */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Buy button in the header (desktop) ----------
+   Hidden over the hero (which has its own big button), then fades in once
+   main.js adds .past-hero to <body>, so a purchase is always one click away. */
+.site-nav { margin-left: auto; }
+.header-buy {
+  margin-left: 2rem;
+  background: var(--gold);
+  color: #17130a;
+  font-weight: 600;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.3s, background 0.2s;
+}
+.past-hero .header-buy {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s, background 0.2s;
+}
+.header-buy:hover { background: #f2cf63; }
+
+/* ---------- Buy bar (phones only) ----------
+   Sits at the bottom of the screen, where a thumb can reach it. */
+.buy-bar { display: none; }
+
+/* ---------- About the Author ---------- */
+.author {
+  padding: 120px 2rem;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(232,191,85,0.07), transparent 55%),
+    var(--ink-2);
+  border-top: 1px solid var(--line);
+}
+.author-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.author-photo { margin: 0; }
+.author-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06);
+}
+.author-copy h2 { margin-bottom: 1.5rem; }
+.author-copy p:not(.section-eyebrow) {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--paper-dim);
+  margin-bottom: 1.25rem;
+  max-width: 36rem;
+}
+.author-copy .author-follow {
+  font-family: var(--sans);
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+.author-follow a { color: var(--gold); text-underline-offset: 3px; }
+.author-follow a:hover { color: var(--paper); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
+  .author-layout { grid-template-columns: 260px 1fr; gap: 48px; }
   .story-layout { grid-template-columns: 1fr; gap: 48px; }
   .story-copy { position: static; }
   .hero-inner { gap: 48px; }
@@ -989,13 +1076,60 @@ cite {
   body { font-size: 16px; }
   .grain { animation: none; } /* keep the texture, drop the motion on phones */
 
-  .hero { padding: 130px 1.25rem 90px; align-items: flex-start; }
+  /* Compact hero so the Buy button lands above the fold on a typical phone
+     (about 390 x 844). Before, the cover alone pushed it to ~880px. */
+  .hero { padding: 104px 1.25rem 72px; align-items: flex-start; }
   html { scroll-padding-top: 110px; }
-  .hero-inner { flex-direction: column; gap: 40px; text-align: center; }
-  .hero-image { flex: none; width: 62%; max-width: 260px; }
-  .tagline { margin: 0 auto; }
+  .hero-inner { flex-direction: column; gap: 22px; text-align: center; }
+  .hero-image { flex: none; width: 44%; max-width: 172px; }
+  .hero-text h1 { font-size: clamp(3.4rem, 17vw, 4.5rem); margin-bottom: 0.75rem; }
+  .logline { margin-bottom: 0.6rem; }
+  .tagline { margin: 0 auto; font-size: 1rem; }
+  .badges { margin: 1rem 0 1.25rem; }
   .badges, .cta-block { justify-content: center; align-items: center; }
-  .moon { top: 118px; left: 50%; margin: 0 0 0 -45vw; width: 90vw; }
+  .moon { top: 96px; left: 50%; margin: 0 0 0 -36vw; width: 72vw; }
+
+  /* Header Buy button gives way to the bottom bar on phones */
+  .header-buy { display: none; }
+  .site-nav { margin-left: 0; flex-wrap: wrap; justify-content: center; row-gap: 0.1rem; }
+  .buy-bar {
+    position: fixed;
+    left: 1rem; right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 52px;
+    padding: 0.8rem 1.2rem;
+    background: var(--gold);
+    color: #17130a;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    border-radius: 3px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(120%);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0s linear 0.35s;
+  }
+  .past-hero .buy-bar {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0s;
+  }
+  .buy-bar-price { font-weight: 400; letter-spacing: 0.06em; text-transform: none; }
+  /* leave room so the bar never covers the last lines of the footer */
+  .site-footer { padding-bottom: 6rem; }
+
+  .author { padding: 90px 1.25rem; }
+  .author-layout { grid-template-columns: 1fr; gap: 36px; }
+  .author-photo { width: 70%; max-width: 300px; margin: 0 auto; }
 
   .stat-row { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 0; }
   .facts-grid, .reader-reviews { grid-template-columns: 1fr; }
@@ -1018,6 +1152,12 @@ cite {
   }
   .site-title { font-size: 0.9rem; }
   .scroll-cue { display: none; }
+}
+
+/* On narrow phones five nav links wrap onto two lines; the Author section is
+   still reachable by scrolling, so drop its link to keep the header one row. */
+@media (max-width: 520px) {
+  .site-nav a[href="#author"] { display: none; }
 }
 
 @media (max-width: 380px) {
